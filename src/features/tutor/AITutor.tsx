@@ -1,9 +1,8 @@
 import React, { useState } from 'react';
-import { GoogleGenAI } from "@google/genai";
 import { MessageSquare, Send, Loader2, Sparkles } from 'lucide-react';
 import Markdown from 'react-markdown';
-
-const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+import { getAI, MODELS } from '../../core/api';
+import { cn } from '../../lib/utils';
 
 export function AITutor({ context }: { context?: string }) {
   const [input, setInput] = useState('');
@@ -19,8 +18,9 @@ export function AITutor({ context }: { context?: string }) {
     setIsLoading(true);
 
     try {
+      const ai = getAI();
       const response = await ai.models.generateContent({
-        model: "gemini-3-flash-preview",
+        model: MODELS.FLASH,
         contents: [
           {
             role: 'user',
@@ -39,27 +39,28 @@ export function AITutor({ context }: { context?: string }) {
   };
 
   return (
-    <div className="flex flex-col h-[500px] bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-      <div className="p-4 border-bottom border-slate-100 bg-slate-50 flex items-center gap-2">
-        <Sparkles className="w-5 h-5 text-indigo-600" />
-        <h3 className="font-semibold text-slate-800">AI Medical ML Tutor</h3>
+    <div className="flex flex-col h-[500px] bg-[#111827] rounded-2xl border border-[#1e3a5f] shadow-xl overflow-hidden">
+      <div className="p-4 border-b border-[#1e3a5f] bg-[#1a2535] flex items-center gap-2">
+        <Sparkles className="w-4 h-4 text-[#00d4ff]" />
+        <h3 className="text-xs font-bold uppercase tracking-widest text-[#e2e8f0]">Clinical AI Assistant</h3>
       </div>
       
-      <div className="flex-1 overflow-y-auto p-4 space-y-4">
+      <div className="flex-1 overflow-y-auto p-4 space-y-4 custom-scrollbar">
         {messages.length === 0 && (
-          <div className="text-center py-10 text-slate-400">
-            <MessageSquare className="w-12 h-12 mx-auto mb-2 opacity-20" />
-            <p>Ask me anything about machine learning in medicine!</p>
+          <div className="text-center py-10 text-[#64748b]">
+            <MessageSquare className="w-12 h-12 mx-auto mb-4 opacity-10" />
+            <p className="text-sm">Ask me anything about machine learning in medicine!</p>
           </div>
         )}
         {messages.map((m, i) => (
           <div key={i} className={`flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}>
-            <div className={`max-w-[85%] p-3 rounded-2xl ${
+            <div className={cn(
+              "max-w-[85%] p-3 rounded-2xl text-sm leading-relaxed",
               m.role === 'user' 
                 ? 'bg-indigo-600 text-white rounded-tr-none' 
-                : 'bg-slate-100 text-slate-800 rounded-tl-none'
-            }`}>
-              <div className="markdown-body text-sm prose prose-sm max-w-none">
+                : 'bg-[#1a2535] text-[#e2e8f0] border border-[#1e3a5f] rounded-tl-none'
+            )}>
+              <div className="markdown-body prose prose-invert prose-sm max-w-none">
                 <Markdown>{m.content}</Markdown>
               </div>
             </div>
@@ -67,28 +68,28 @@ export function AITutor({ context }: { context?: string }) {
         ))}
         {isLoading && (
           <div className="flex justify-start">
-            <div className="bg-slate-100 p-3 rounded-2xl rounded-tl-none">
-              <Loader2 className="w-5 h-5 animate-spin text-indigo-600" />
+            <div className="bg-[#1a2535] border border-[#1e3a5f] p-3 rounded-2xl rounded-tl-none">
+              <Loader2 className="w-4 h-4 animate-spin text-[#00d4ff]" />
             </div>
           </div>
         )}
       </div>
 
-      <div className="p-4 border-t border-slate-100 flex gap-2">
+      <div className="p-4 border-t border-[#1e3a5f] bg-[#0d1726] flex gap-2">
         <input
           type="text"
           value={input}
           onChange={(e) => setInput(e.target.value)}
           onKeyDown={(e) => e.key === 'Enter' && handleSend()}
           placeholder="Ask a question..."
-          className="flex-1 px-4 py-2 rounded-full border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all"
+          className="flex-1 bg-[#1a2535] px-4 py-2 rounded-xl border border-[#1e3a5f] text-sm text-[#e2e8f0] focus:outline-none focus:border-[#00d4ff] transition-all"
         />
         <button
           onClick={handleSend}
           disabled={isLoading}
-          className="p-2 bg-indigo-600 text-white rounded-full hover:bg-indigo-700 disabled:opacity-50 transition-colors"
+          className="p-2 bg-[#00d4ff] text-[#000] rounded-xl hover:opacity-90 disabled:opacity-50 transition-all"
         >
-          <Send className="w-5 h-5" />
+          <Send className="w-4 h-4" />
         </button>
       </div>
     </div>

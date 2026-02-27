@@ -16,10 +16,29 @@ Linear algebra is the language of machine learning. In medicine, it's everywhere
 
 ## Vectors
 A vector is an ordered list of numbers. In clinical research, a vector might represent a single patient's vital signs:
-\`V = [heart_rate, systolic_bp, diastolic_bp]\`
+\x60V = [heart_rate, systolic_bp, diastolic_bp]\x60
 
 ## Matrices
 A matrix is a grid of numbers. If we have 100 patients, we can stack their vectors to form a matrix where each row is a patient and each column is a feature.
+
+\x60\x60\x60visual-explanation
+{
+  "type": "matrix-multiplication",
+  "title": "Matrix Multiplication in Medicine",
+  "prompt": "A professional, minimalist diagram explaining matrix multiplication in a medical context. On the left, a matrix of 'Raw Patient Data'. In the middle, a 'Weight Matrix' representing a diagnostic model. On the right, the resulting vector of 'Diagnostic Scores'. Clean scientific style, indigo and slate colors."
+}
+\x60\x60\x60
+
+## Vector Spaces
+In medicine, we can think of a "Clinical State Space". If we have two vitals (HR and BP), every patient is a point in a 2D plane. With three vitals, they are points in a 3D space.
+
+\x60\x60\x60visual-explanation
+{
+  "type": "vector-space",
+  "title": "Clinical Vector Space (3D)",
+  "prompt": "A 3D visualization of a vector space for medical diagnostics. Three axes labeled 'Heart Rate', 'Blood Pressure', and 'Temperature'. Patients are represented as glowing points in this 3D space, with a clear cluster of 'Healthy' patients and a separate cluster of 'At Risk' patients. High-end medical research aesthetic."
+}
+\x60\x60\x60
     `,
     quiz: [
       {
